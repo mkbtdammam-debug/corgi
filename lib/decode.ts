@@ -636,21 +636,12 @@ export class VINDecoder {
       return null;
     }
 
-    // Position 7 determines the decade block per 49 CFR 565.15
+    // Position 7 selects the 30-year block per 49 CFR 565.15.
+    // A digit is 1980 through 2009. A letter is 2010 through 2039.
     const baseYear = position7 >= 48 && position7 <= 57 ? 1980 : 2010;
 
-    // Adjust year for older vehicles
-    let adjustedYear = baseYear + index;
-
-    // If the year would be in the future, subtract 30 years
-    // This handles older vehicles from previous cycles
-    const nextYear = new Date().getFullYear() + 1;
-    if (adjustedYear > nextYear) {
-      adjustedYear -= 30;
-    }
-
     return {
-      year: adjustedYear,
+      year: baseYear + index,
       source: 'position',
       confidence: 1,
     };
